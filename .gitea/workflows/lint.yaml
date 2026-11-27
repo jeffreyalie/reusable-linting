@@ -5,7 +5,7 @@ on:
     input:
       helm_dir:
         description: "Helm charts directory location"
-        required: false
+        required: true
         type: string
         default: "./helm-chart"
 
