@@ -2,7 +2,7 @@ name: Lint
 
 on:
   workflow_call:
-    input:
+    inputs:
       helm_dir:
         description: "Helm charts directory location"
         required: true
@@ -38,4 +38,4 @@ jobs:
         run: actionlint ./.gitea/workflows/*.yml
 
       - name: Helm lint
-        run: helm lint ${{ helm_dir }}     # <- change to your chart folder
+        run: helm lint ${{ inputs.helm_dir }}     # <- change to your chart folder
