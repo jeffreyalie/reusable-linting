@@ -1,0 +1,52 @@
+name: Docekr lint
+
+on:
+  workflow_call:
+    inputs:
+      app_dir:
+        description: "Go app source directory"
+        type: string
+        required: true
+        default: "app"
+      go_ver:
+        description: "Go version"
+        type: string
+        required: true
+        default: "1.26.2"
+
+jobs:
+  lint-go:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: ${{ inputs.go_ver}}
+          cache-dependency-path: ${{ inputs.app_dir }}/go.sum
+      
+      - name: Check go.mod is tidy
+        working-directory: ${{ inputs.app_dir }}
+        run: |
+          go mod tidy
+          git diff --exit-code go.mod go.sum
+
+      - name: Format check
+        working-directory: ${{ inputs.app_dir }}
+        run: |
+          unformatted=$(gofmt -l .)
+          if [ -n "$unformatted" ]; then
+            echo "These files need gofmt:"
+            echo "$unformatted"
+            exit 1
+          fi
+
+      - name: Vet
+        working-directory: ${{ inputs.app_dir }}
+        run: go vet ./...
+
+      - name: Build
+        working-directory: ${{ inputs.app_dir }}
+        run: go build -o /tmp/main .
