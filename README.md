@@ -20,7 +20,7 @@ jobs:
   # ----------------------------------------------------------------
   # Job 0: Linting
   # ----------------------------------------------------------------
-  docker-linting:
+  go-linting:
     needs: yaml-linting
     uses: admin/reusable-linting/.gitea/workflows/docker-lint.yaml@main
     with:
