@@ -11,7 +11,7 @@ jobs:
   yaml-linting:
     uses: admin/reusable-linting/.gitea/workflows/lint.yaml@main
     with:
-      helm_dir: "./helm-chart/kubernetes-app-nginx"
+      HELM_DIR:
 ```
 
 2. for yaml helm and action linting
@@ -24,6 +24,6 @@ jobs:
     needs: yaml-linting
     uses: admin/reusable-linting/.gitea/workflows/docker-lint.yaml@main
     with:
-      app_dir: "app"
-      go_ver: "1.26.2"  # check go.mod first
+      APP_DIR:
+      GO_VER: "1.26.2"  # check go.mod first
 ```
