@@ -3,20 +3,21 @@ name: Docekr lint
 on:
   workflow_call:
     inputs:
-      app_dir:
+      APP_DIR:
         description: "Go app source directory"
         type: string
         required: true
-        default: "app"
-      go_ver:
+      GO_VER:
         description: "Go version"
         type: string
         required: true
-        default: "1.26.2"
 
 jobs:
   lint-go:
     runs-on: ubuntu-latest
+    env:
+      APP_DIR: ${{ inputs.APP_DIR }}
+      GO_VER: ${{ inputs.GO_VER }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -24,17 +25,17 @@ jobs:
       - name: Set up Go
         uses: actions/setup-go@v5
         with:
-          go-version: ${{ inputs.go_ver}}
+          go-version: "$GO_VER"
           cache: false
-      
+
       - name: Check go.mod is tidy
-        working-directory: ${{ inputs.app_dir }}
+        working-directory: "$APP_DIR"
         run: |
           go mod tidy
           git diff --exit-code go.mod go.sum
 
       - name: Format check
-        working-directory: ${{ inputs.app_dir }}
+        working-directory: "$APP_DIR"
         run: |
           unformatted=$(gofmt -l .)
           if [ -n "$unformatted" ]; then
@@ -44,9 +45,9 @@ jobs:
           fi
 
       - name: Vet
-        working-directory: ${{ inputs.app_dir }}
+        working-directory: "$APP_DIR"
         run: go vet ./...
 
       - name: Build
-        working-directory: ${{ inputs.app_dir }}
+        working-directory: "$APP_DIR"
         run: go build -o /tmp/main .

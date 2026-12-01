@@ -3,15 +3,16 @@ name: Lint
 on:
   workflow_call:
     inputs:
-      helm_dir:
+      HELM_DIR:
         description: "Helm charts directory location"
         required: true
         type: string
-        default: "./helm-chart"
 
 jobs:
   lint:
     runs-on: ubuntu-latest
+    env:
+      HELM_DIR: ${{ inputs.HELM_DIR }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -36,7 +37,9 @@ jobs:
         run: yamllint -c .yamllint.yaml .
 
       - name: Run actionlint
-        run: 	actionlint -ignore 'specifying action "http://gitea\.local/.*" in invalid format' .gitea/workflows/*.yml
+        run: |
+          actionlint -ignore 'specifying action "http://gitea\.local/.*" in invalid format' .gitea/workflows/*.yml
 
       - name: Helm lint
-        run: helm lint ${{ inputs.helm_dir }}     # <- change to your chart folder
+        run: |
+          helm lint"$HELM_DIR"     # <- change to your chart folder
