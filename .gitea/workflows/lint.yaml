@@ -42,4 +42,4 @@ jobs:
 
       - name: Helm lint
         run: |
-          helm lint"$HELM_DIR"     # <- change to your chart folder
+          helm lint "$HELM_DIR"     # <- change to your chart folder
