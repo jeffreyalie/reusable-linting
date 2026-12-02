@@ -3,7 +3,7 @@ name: Lint
 on:
   workflow_call:
     inputs:
-      HELM_DIR:
+      HELM_CHART_PATH:
         description: "Helm charts directory location"
         required: true
         type: string
@@ -12,7 +12,7 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     env:
-      HELM_DIR: ${{ inputs.HELM_DIR }}
+      HELM_CHART_PATH: ${{ inputs.HELM_CHART_PATH }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -42,4 +42,4 @@ jobs:
 
       - name: Helm lint
         run: |
-          helm lint "$HELM_DIR"     # <- change to your chart folder
+          helm lint "$HELM_CHART_PATH"     # <- change to your chart folder
