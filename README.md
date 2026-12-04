@@ -11,7 +11,7 @@ jobs:
   yaml-linting:
     uses: admin/reusable-linting/.gitea/workflows/lint.yaml@main
     with:
-      HELM_CHART_PATH:
+      HELM_CHART_PATH: "./helm-chart"
 ```
 
 2. for yaml helm and action linting
