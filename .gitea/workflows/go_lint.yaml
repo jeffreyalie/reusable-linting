@@ -27,7 +27,7 @@ jobs:
         uses: actions/setup-go@v5
         with:
           go-version: ${{ inputs.GO_VER }}
-          cache: false
+          cache: true
 
       - name: Check go.mod is tidy
         working-directory: ${{ inputs.APP_DIR }}
