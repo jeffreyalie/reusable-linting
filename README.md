@@ -2,7 +2,7 @@
 
 ## On client repo
 
-1. for go linting
+1.  For yaml helm and action linting
 ```bash
 jobs:
   # ----------------------------------------------------------------
@@ -14,7 +14,7 @@ jobs:
       HELM_CHART_PATH: "./helm-chart"
 ```
 
-2. for yaml helm and action linting
+2. For go linting
 ```bash
 jobs:
   # ----------------------------------------------------------------
@@ -22,7 +22,7 @@ jobs:
   # ----------------------------------------------------------------
   go-linting:
     needs: yaml-linting
-    uses: admin/reusable-linting/.gitea/workflows/docker-lint.yaml@main
+    uses: admin/reusable-linting/.gitea/workflows/go-lint.yaml@main
     with:
       APP_DIR:
       GO_VER: "1.26.2"  # check go.mod first
