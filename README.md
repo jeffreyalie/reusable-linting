@@ -22,7 +22,7 @@ jobs:
   # ----------------------------------------------------------------
   go-linting:
     needs: yaml-linting
-    uses: admin/reusable-linting/.gitea/workflows/go-lint.yaml@main
+    uses: admin/reusable-linting/.gitea/workflows/go_lint.yaml@main
     with:
       APP_DIR:
       GO_VER: "1.26.2"  # check go.mod first
