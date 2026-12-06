@@ -11,13 +11,14 @@ on:
         description: "Go version"
         type: string
         required: true
+env:
+  APP_DIR: ${{ inputs.APP_DIR }}
+  GO_VER: ${{ inputs.GO_VER }}
 
 jobs:
   lint-go:
     runs-on: ubuntu-latest
-    env:
-      APP_DIR: ${{ inputs.APP_DIR }}
-      GO_VER: ${{ inputs.GO_VER }}
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -25,17 +26,17 @@ jobs:
       - name: Set up Go
         uses: actions/setup-go@v5
         with:
-          go-version: "$GO_VER"
+          go-version: ${{ inputs.GO_VER }}
           cache: false
 
       - name: Check go.mod is tidy
-        working-directory: "$APP_DIR"
+        working-directory: ${{ inputs.APP_DIR }}
         run: |
           go mod tidy
           git diff --exit-code go.mod go.sum
 
       - name: Format check
-        working-directory: "$APP_DIR"
+        working-directory: ${{ inputs.APP_DIR }}
         run: |
           unformatted=$(gofmt -l .)
           if [ -n "$unformatted" ]; then
@@ -45,9 +46,9 @@ jobs:
           fi
 
       - name: Vet
-        working-directory: "$APP_DIR"
+        working-directory: ${{ inputs.APP_DIR }}
         run: go vet ./...
 
       - name: Build
-        working-directory: "$APP_DIR"
+        working-directory: ${{ inputs.APP_DIR }}
         run: go build -o /tmp/main .
