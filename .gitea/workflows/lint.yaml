@@ -38,7 +38,7 @@ jobs:
 
       - name: Run actionlint
         run: |
-          actionlint -ignore 'specifying action "http://gitea\.local/.*" in invalid format' .gitea/workflows/*.yaml
+          actionlint -ignore 'specifying action "http://gitea\.local/.*" in invalid format' .gitea/workflows/*.yml
 
       - name: Helm lint
         run: |
