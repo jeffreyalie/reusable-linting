@@ -27,3 +27,23 @@ jobs:
       APP_DIR:
       GO_VER: "1.26.2"  # check go.mod first
 ```
+3. For terrafrom linting
+```bash
+jobs:
+  # ----------------------------------------------------------------
+  # Job 0.0: Linting
+  # ----------------------------------------------------------------
+  yaml-linting:
+    uses: admin/reusable-linting/.gitea/workflows/terraaform_lint.yaml@main
+```
+4. For ansible linting
+```bash
+jobs:
+  # ----------------------------------------------------------------
+  # Job 0.0: Linting
+  # ----------------------------------------------------------------
+  yaml-linting:
+    uses: admin/reusable-linting/.gitea/workflows/ansible_lint.yaml@main
+    with:
+      ANSIBLE_FILE: "ansible/playbook.yml"
+```
