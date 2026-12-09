@@ -33,7 +33,7 @@ jobs:
   # ----------------------------------------------------------------
   # Job 0.0: Linting
   # ----------------------------------------------------------------
-  yaml-linting:
+  terraform-linting:
     uses: admin/reusable-linting/.gitea/workflows/terraaform_lint.yaml@main
 ```
 4. For ansible linting
@@ -42,7 +42,7 @@ jobs:
   # ----------------------------------------------------------------
   # Job 0.0: Linting
   # ----------------------------------------------------------------
-  yaml-linting:
+  ansible-linting:
     uses: admin/reusable-linting/.gitea/workflows/ansible_lint.yaml@main
     with:
       ANSIBLE_FILE: "ansible/playbook.yml"
