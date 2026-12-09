@@ -5,9 +5,9 @@ on:
     inputs:
       HELM_CHART_PATH:
         description: "Helm charts directory location"
-        required: true
+        required: false
         type: string
-
+        default: ""
 jobs:
   lint:
     runs-on: ubuntu-latest
@@ -41,5 +41,6 @@ jobs:
           actionlint -ignore 'specifying action "http://gitea\.local/.*" in invalid format' .gitea/workflows/*.yml
 
       - name: Helm lint
+        if: ${{ inputs.HELM_CHART_PATH != '' }}
         run: |
           helm lint "$HELM_CHART_PATH"     # <- change to your chart folder
