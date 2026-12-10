@@ -23,11 +23,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Go
-        uses: actions/setup-go@v5
-        with:
-          go-version: ${{ inputs.GO_VER }}
-          cache: true
+      # - name: Set up Go
+      #   uses: actions/setup-go@v5
+      #   with:
+      #     go-version: ${{ inputs.GO_VER }}
+      #     cache: true
 
       - name: Check go.mod is tidy
         working-directory: ${{ inputs.APP_DIR }}

@@ -18,16 +18,16 @@ jobs:
       # -----------------------------
       # Setup Terraform and tflint
       # -----------------------------
-      - name: Setup Terraform
-        uses: hashicorp/setup-terraform@v3
+      # - name: Setup Terraform
+      #   uses: hashicorp/setup-terraform@v3
 
-      - name: Install TFLint
-        run: |
-          TFLINT_VERSION=v0.53.0
-          curl -sSL -o tflint.zip \
-            "https://github.com/terraform-linters/tflint/releases/download/${TFLINT_VERSION}/tflint_linux_amd64.zip"
-          unzip -o tflint.zip tflint
-          sudo install tflint /usr/local/bin/tflint
+      # - name: Install TFLint
+      #   run: |
+      #     TFLINT_VERSION=v0.53.0
+      #     curl -sSL -o tflint.zip \
+      #       "https://github.com/terraform-linters/tflint/releases/download/${TFLINT_VERSION}/tflint_linux_amd64.zip"
+      #     unzip -o tflint.zip tflint
+      #     sudo install tflint /usr/local/bin/tflint
       # -----------------------------
       # Format Check
       # -----------------------------
