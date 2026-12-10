@@ -38,6 +38,19 @@ jobs:
         run: |
           pipx install ansible-lint --include-deps
 
+
+      # --------------------------------------------------
+      # Install ansible galaxy roles if available
+      # --------------------------------------------------
+
+      - name: Install Ansible Roles
+        run: |
+          if [ -f ansible/requirements.yml ]; then
+            ansible-galaxy role install --force -r ansible/requirements.yml
+          else
+            echo "No requirements.yml found, skipping..."
+          fi
+
       # --------------------------------------------------
       # Run Lint
       # --------------------------------------------------
