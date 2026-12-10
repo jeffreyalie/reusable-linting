@@ -11,72 +11,32 @@ on:
         type: string
 
 env:
-  WORKING_DIR: ${{ inputs.WORKING_DIR }}
   ANSIBLE_FILE: ${{ inputs.ANSIBLE_FILE }}
 
 jobs:
   check:
     runs-on: ubuntu-latest
-
     steps:
-      # --------------------------------------------------
-      # Checkout
-      # --------------------------------------------------
       - name: Checkout Repo
         uses: actions/checkout@v4
 
-      # --------------------------------------------------
-      # Install Ansible + pipx
-      # --------------------------------------------------
       - name: Install Dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y ansible pipx
-          pipx ensurepath
-
-      # --------------------------------------------------
-      # Install Ansible Lint
-      # --------------------------------------------------
-      - name: Install Ansible Lint
-        run: |
-          pipx install ansible-lint --include-deps
-
-
-      # --------------------------------------------------
-      # Install ansible galaxy roles if available
-      # --------------------------------------------------
+          sudo apt-get install -y ansible ansible-lint git
 
       - name: Install Ansible Roles
-        working-directory: "$WORKING_DIR"
         run: |
           if [ -f ansible/requirements.yml ]; then
-            ansible-galaxy role install --force -r requirements.yml
+            ansible-galaxy role install --force -r ansible/requirements.yml
           else
             echo "No requirements.yml found, skipping..."
           fi
 
-      # --------------------------------------------------
-      # Run Lint
-      # --------------------------------------------------
       - name: Run Ansible Lint
-        working-directory: "$WORKING_DIR"
         run: |
-          pipx run ansible-lint --force-color .
+          ansible-lint --force-color .
 
-      # --------------------------------------------------
-      # Syntax Check
-      # --------------------------------------------------
       - name: Ansible Syntax Check
-        working-directory: "$WORKING_DIR"
         run: |
           ansible-playbook "$ANSIBLE_FILE" --syntax-check
-
-      # --------------------------------------------------
-      # Optional: Local Dry Run (safe)
-      # --------------------------------------------------
-      # - name: Ansible Dry Run (Local)
-      #   run: |
-      #     ansible-playbook "$ANSIBLE_FILE" \
-      #       -i localhost, \
-      #       -c local \
-      #       --check
