@@ -29,7 +29,7 @@ jobs:
       - name: Install Ansible Roles
         working-directory: ${{ env.WORKING_DIR }}
         run: |
-          if [ -f ansible/requirements.yml ]; then
+          if [ -f requirements.yml ]; then
             ansible-galaxy role install --force -r requirements.yml
           else
             echo "No requirements.yml found, skipping..."
@@ -43,4 +43,4 @@ jobs:
       - name: Ansible Syntax Check
         working-directory: ${{ env.WORKING_DIR }}
         run: |
-          ansible-playbook "$ANSIBLE_FILE" --syntax-check
+          ansible-playbook -i localhost, "$ANSIBLE_FILE" --syntax-check
