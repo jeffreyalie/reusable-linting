@@ -32,6 +32,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y ansible pipx
+          pipx ensurepath
 
       # --------------------------------------------------
       # Install Ansible Lint
@@ -40,13 +41,15 @@ jobs:
         run: |
           pipx install ansible-lint --include-deps
 
+
       # --------------------------------------------------
-      # Install Ansible Galaxy roles
+      # Install ansible galaxy roles if available
       # --------------------------------------------------
+
       - name: Install Ansible Roles
-        working-directory: ${{ env.WORKING_DIR }}
+        working-directory: "$WORKING_DIR"
         run: |
-          if [ -f requirements.yml ]; then
+          if [ -f ansible/requirements.yml ]; then
             ansible-galaxy role install --force -r requirements.yml
           else
             echo "No requirements.yml found, skipping..."
@@ -56,15 +59,15 @@ jobs:
       # Run Lint
       # --------------------------------------------------
       - name: Run Ansible Lint
-        working-directory: ${{ env.WORKING_DIR }}
+        working-directory: "$WORKING_DIR"
         run: |
-          ansible-lint --force-color .
+          pipx run ansible-lint --force-color .
 
       # --------------------------------------------------
       # Syntax Check
       # --------------------------------------------------
       - name: Ansible Syntax Check
-        working-directory: ${{ env.WORKING_DIR }}
+        working-directory: "$WORKING_DIR"
         run: |
           ansible-playbook "$ANSIBLE_FILE" --syntax-check
 
