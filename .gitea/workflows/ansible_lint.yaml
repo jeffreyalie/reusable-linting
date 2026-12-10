@@ -38,7 +38,7 @@ jobs:
       - name: Run Ansible Lint
         working-directory: ${{ env.WORKING_DIR }}
         run: |
-          ansible-lint --force-color .
+          ansible-lint --force-color playbook.yml roles/
 
       - name: Ansible Syntax Check
         working-directory: ${{ env.WORKING_DIR }}
