@@ -27,19 +27,20 @@ jobs:
           sudo apt-get install -y ansible ansible-lint git
 
       - name: Install Ansible Roles
+        working-directory: ${{ env.WORKING_DIR }}
         run: |
           if [ -f ansible/requirements.yml ]; then
-            ansible-galaxy role install --force -r ansible/requirements.yml
+            ansible-galaxy role install --force -r requirements.yml
           else
             echo "No requirements.yml found, skipping..."
           fi
 
       - name: Run Ansible Lint
-        working-directory: "$WORKING_DIR"
+        working-directory: ${{ env.WORKING_DIR }}
         run: |
           ansible-lint --force-color .
 
       - name: Ansible Syntax Check
-        working-directory: "$WORKING_DIR"
+        working-directory: ${{ env.WORKING_DIR }}
         run: |
           ansible-playbook "$ANSIBLE_FILE" --syntax-check
