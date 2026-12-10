@@ -11,6 +11,7 @@ on:
         type: string
 
 env:
+  WORKING_DIR: ${{ inputs.WORKING_DIR }}
   ANSIBLE_FILE: ${{ inputs.ANSIBLE_FILE }}
 
 jobs:
@@ -34,9 +35,11 @@ jobs:
           fi
 
       - name: Run Ansible Lint
+        working-directory: "$WORKING_DIR"
         run: |
           ansible-lint --force-color .
 
       - name: Ansible Syntax Check
+        working-directory: "$WORKING_DIR"
         run: |
           ansible-playbook "$ANSIBLE_FILE" --syntax-check
