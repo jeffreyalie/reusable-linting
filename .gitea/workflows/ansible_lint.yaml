@@ -3,12 +3,15 @@ name: "Ansible Check (Lint + Local)"
 on:
   workflow_call:
     inputs:
+      WORKING_DIR:
+        required: true
+        type: string
       ANSIBLE_FILE:
         required: true
         type: string
 
-
 env:
+  WORKING_DIR: ${{ inputs.WORKING_DIR }}
   ANSIBLE_FILE: ${{ inputs.ANSIBLE_FILE }}
 
 jobs:
@@ -55,13 +58,15 @@ jobs:
       # Run Lint
       # --------------------------------------------------
       - name: Run Ansible Lint
+        working-directory: "$WORKING_DIR"
         run: |
-          pipx run ansible-lint "$ANSIBLE_FILE" --force-color
+          pipx run ansible-lint --force-color .
 
       # --------------------------------------------------
       # Syntax Check
       # --------------------------------------------------
       - name: Ansible Syntax Check
+        working-directory: "$WORKING_DIR"
         run: |
           ansible-playbook "$ANSIBLE_FILE" --syntax-check
 

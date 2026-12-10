@@ -45,5 +45,6 @@ jobs:
   ansible-linting:
     uses: admin/reusable-linting/.gitea/workflows/ansible_lint.yaml@main
     with:
+      WORKING_DIR: "ansible"
       ANSIBLE_FILE: "ansible/playbook.yml"
 ```
